@@ -25,7 +25,7 @@ public class ChatController {
 	public ChatResponse chat(@RequestBody UserMessageReq request) {
 		String response = chatClient.prompt()
 				.advisors(advisors -> advisors.param(ChatMemory.CONVERSATION_ID, request.getConversationId()))
-				.system("If it is a coding questions only reply in java code block, otherwise reply in plain text.")
+				.system("You are a helpful assistant.")
 				.user(request.getMessage())
 				.call()
 				.content();
